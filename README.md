@@ -2,9 +2,19 @@
 
 批量英语试卷/文章照片：ML Kit OCR → 离线词典选词 → 红圈 + 圈旁中文短标签 → 底部“重点词与翻译”词表 → 保存/分享。
 
+> **AI 生成说明 / AI-generated content**：本项目的代码、界面和文档由 AI 编程助手（DeepSeek Harness）辅助生成；作者提出需求、做出产品选择并负责测试与发布。AI 生成内容可能包含错误，使用前请自行核查。
+
+## 下载、版本与许可
+
+- **Releases**：https://github.com/GuangCaiYiYi/circle-words/releases （`v0.1.0`–`v0.6.0` 的 APK）
+- **版本说明**：[`CHANGELOG.md`](CHANGELOG.md)（每个版本的详细说明在 `docs/releases/`）
+- **当前源码**：对应 `v0.6.0`。`v0.1.0`–`v0.5.0` 只保留了 APK 存档，早期版本的源码快照没有保留。
+- **上游项目与第三方许可**：[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)，完整许可文本在 [`licenses/`](licenses/)
+- **隐私说明**：[`PRIVACY.md`](PRIVACY.md)
+
 ## 版本
 
-- `v0.1.0`：已交给用户测试的 APK，位于 `/sdcard/Download/DSH-Go/CircleWords-v0.1.0-debug.apk`。
+- `v0.1.0`：初始 MVP（单图 OCR、离线选词、红圈标签、底部词表、保存/分享）。
 - `v0.2.0`：功能与 v0.1.0 相同，拆出了选词策略接口，便于后续接 AI。
 - `v0.3.0`：批量多图：一次最多选 20 张；选完先进队列，可用 ↑↓ 调整顺序，再开始处理；结果竖排显示；保存/分享按顺序输出高清图；词汇水平下拉（初中/高中/四级/六级）；界面底部固定显示“本软件由光彩熠熠丶DSH制作”。
 - `v0.4.0`：新增选词数量 1~30（默认 12）；新增“用原图重新生成”，保存最近一批原图 URI，按当前水平和数量重跑。
@@ -19,6 +29,16 @@
 - 词频：把 `wordfreq` 的 zipf 分数预写入 DB 的 `words.zipf` 和 `forms.zipf`
 - minSdk 31 / targetSdk 37 / compileSdk 37.1
 - 构建工具链：AGP 9.4.1 / Kotlin 2.4.20 / Gradle 9.6.0 / JDK 25 / Compose 1.13.0
+
+## 上游项目与许可
+
+- **COUI-Kit 17.0.2**（MPL-2.0）：https://github.com/ItosEO/COUI-Kit/tree/v17.0.2
+- **Jetpack Compose / AndroidX**（Apache-2.0）、**Kotlin / kotlinx.coroutines**（Apache-2.0）
+- **ML Kit Text Recognition v2**（ML Kit Terms of Service，非开源）及由它带入的 Google Play services 组件
+- **ECDICT**（MIT，Copyright © 2025 Linwei）：https://github.com/skywind3000/ECDICT
+- **wordfreq**（词频数据 CC-BY-SA 4.0；代码另附 AI 使用限制）：https://github.com/rspeer/wordfreq
+
+完整版权声明、修改说明、许可链接和许可全文见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 与 [`licenses/`](licenses/)。`v0.6.0` 的 COUI-Kit 对应源码包也作为 Release 附件提供。
 
 ## 批量多图
 
